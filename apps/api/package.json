@@ -52,9 +52,7 @@
     "prisma": "^7.10.1",
     "supertest": "^7.3.2",
     "ts-jest": "^29.4.15",
-    "ts-loader": "^9.5.1",
     "ts-node": "^10.9.2",
-    "tsconfig-paths": "^4.2.0",
     "typescript": "^6.0.3"
   }
 }

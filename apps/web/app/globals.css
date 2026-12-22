@@ -1,6 +1,17 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+/* Tailwind 4 reads the content sources from the app; explicit sources keep the
+ * same scope the old tailwind.config.ts content globs had. */
+@source "../app";
+@source "../components";
+
+@theme {
+  --color-brand-50: #eef6ff;
+  --color-brand-100: #d9eaff;
+  --color-brand-500: #1d6cd6;
+  --color-brand-600: #1559b3;
+  --color-brand-700: #0f468f;
+}
 
 :root {
   color-scheme: light;

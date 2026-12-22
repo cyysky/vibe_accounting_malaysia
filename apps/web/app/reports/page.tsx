@@ -64,15 +64,15 @@ function ReportsPageInner() {
       <section>
         <h2 className="mb-2 text-sm font-semibold text-slate-700">Profit &amp; Loss</h2>
         <div className="stat-grid">
-          <div className="rounded-lg border bg-white p-5 shadow-sm">
+          <div className="rounded-lg border bg-white p-4 shadow-sm">
             <div className="flex items-center gap-2 text-xs uppercase text-slate-500"><TrendingUp className="h-4 w-4 text-emerald-600" /> Revenue</div>
             <div className="mt-2 text-2xl font-semibold tabular-nums">{fmt(pnl.data?.revenue)}</div>
           </div>
-          <div className="rounded-lg border bg-white p-5 shadow-sm">
+          <div className="rounded-lg border bg-white p-4 shadow-sm">
             <div className="flex items-center gap-2 text-xs uppercase text-slate-500"><TrendingDown className="h-4 w-4 text-rose-600" /> Expenses</div>
             <div className="mt-2 text-2xl font-semibold tabular-nums">{fmt(pnl.data?.expenses)}</div>
           </div>
-          <div className="rounded-lg border bg-white p-5 shadow-sm">
+          <div className="rounded-lg border bg-white p-4 shadow-sm">
             <div className="flex items-center gap-2 text-xs uppercase text-slate-500"><Wallet className="h-4 w-4 text-brand-600" /> Net Income</div>
             <div className={`mt-2 text-2xl font-semibold tabular-nums ${(pnl.data?.netIncome ?? 0) >= 0 ? "text-emerald-700" : "text-rose-700"}`}>
               {fmt(pnl.data?.netIncome)}
@@ -84,19 +84,19 @@ function ReportsPageInner() {
       <section>
         <h2 className="mb-2 text-sm font-semibold text-slate-700">Balance Sheet</h2>
         <div className="stat-grid">
-          <div className="rounded-lg border bg-white p-5 shadow-sm">
+          <div className="rounded-lg border bg-white p-4 shadow-sm">
             <div className="flex items-center gap-2 text-xs uppercase text-slate-500"><Scale className="h-4 w-4 text-sky-600" /> Assets</div>
-            <div className="mt-2 text-xl font-semibold tabular-nums">{fmt(bs.data?.assets)}</div>
+            <div className="mt-2 text-2xl font-semibold tabular-nums">{fmt(bs.data?.assets)}</div>
           </div>
-          <div className="rounded-lg border bg-white p-5 shadow-sm">
+          <div className="rounded-lg border bg-white p-4 shadow-sm">
             <div className="text-xs uppercase text-slate-500">Liabilities</div>
-            <div className="mt-2 text-xl font-semibold tabular-nums">{fmt(bs.data?.liabilities)}</div>
+            <div className="mt-2 text-2xl font-semibold tabular-nums">{fmt(bs.data?.liabilities)}</div>
           </div>
-          <div className="rounded-lg border bg-white p-5 shadow-sm">
+          <div className="rounded-lg border bg-white p-4 shadow-sm">
             <div className="text-xs uppercase text-slate-500">Equity</div>
-            <div className="mt-2 text-xl font-semibold tabular-nums">{fmt(bs.data?.equity)}</div>
+            <div className="mt-2 text-2xl font-semibold tabular-nums">{fmt(bs.data?.equity)}</div>
           </div>
-          <div className="rounded-lg border bg-white p-5 shadow-sm">
+          <div className="rounded-lg border bg-white p-4 shadow-sm">
             <div className="text-xs uppercase text-slate-500">Balanced</div>
             <div className="mt-2"><StatusBadge status={bs.data?.balanced ? "ISSUED" : "INVALID"} /></div>
           </div>

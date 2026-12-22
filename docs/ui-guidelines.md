@@ -67,11 +67,27 @@ node scripts/ui-audit.mjs 1024            # all sidebar routes
 node scripts/ui-audit.mjs 1024 /reports  # one or more routes
 node scripts/ui-audit-details.mjs 1024    # detail pages discovered from list pages
 node scripts/ui-audit-modal.mjs 1024      # each page's primary "New ..." modal
+node scripts/ui-audit-console.mjs         # console errors (401/404) per route
+node scripts/cdp-login.mjs                # refresh the browser session token
 node scripts/seed-ui-smoke.mjs            # large-value invoice so detail pages have data
 ```
 
-Last run (2026-12-22): 0 overflowing routes at 1440/1280/1024/900/768/600,
-0 overflowing detail pages, 0 overflowing modals.
+Last run (2026-12-22, seeded invoice at RM 2,394,812.50): 0 overflowing routes at
+1440/1280/1024/900/768/600, 0 overflowing detail pages at 1024/768, 0
+overflowing modals, 0 console errors across 24 routes.
+
+### Session and health gotchas
+
+- `ApiClient.request` resolves the token lazily via `authToken()`, falling back
+  to `localStorage` so queries fired before `ProtectedShell`'s effect do not
+  return 401 on first load.
+- The liveness probe hits `/vibe/health` (outside the `/api` prefix); the Next
+  rewrite in `next.config.mjs` maps it to NestJS `/health`. Without it the
+  topbar shows Offline and logs a 404 on every route.
+- The audit scripts must run against a logged-in tab. After a restart or token
+  expiry, run `cdp-login.mjs` (it refreshes the token and reloads).
+- A JS confirm dialog left open blocks the tab for all CDP calls; dismiss it via
+  the browser tool (`dialog accept=false`) before auditing.
 
 ## Reference
 

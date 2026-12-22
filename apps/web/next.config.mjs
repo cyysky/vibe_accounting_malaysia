@@ -18,6 +18,8 @@ const nextConfig = {
         source: '/api/:path*',
         destination: apiOrigin + '/api/:path*',
       },
+      // Liveness probe lives outside the API prefix: /vibe/health -> NestJS /health
+      { source: '/health', destination: apiOrigin + '/health' },
     ];
   },
 };

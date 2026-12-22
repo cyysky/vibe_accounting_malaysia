@@ -141,7 +141,7 @@ function AuditLogPageInner() {
             <li key={e.id} className="flex items-start gap-3 rounded-md border bg-white p-3">
               <StatusBadge status={actionColor(e.action)} />
               <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2 text-sm">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
                   <span className="font-medium">{e.action}</span>
                   <span className="text-slate-500">on</span>
                   {(() => { const href = entityHref(e.entity, e.entityId); const label = e.entity + "#" + e.entityId.slice(0, 8); return href ? <Link href={href} className="font-mono text-xs text-brand-700 hover:underline">{label}</Link> : <span className="font-mono text-xs text-slate-700">{label}</span>; })()}

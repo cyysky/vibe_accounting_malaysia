@@ -315,9 +315,20 @@ class ApiClient {
     else localStorage.removeItem('user');
   }
 
+  /** Current bearer token; falls back to localStorage so early queries fired
+   * before ProtectedShell's effect still authenticate (avoids 401 on load). */
+  private authToken(): string | null {
+    if (this.token) return this.token;
+    if (typeof window !== 'undefined') {
+      this.token = localStorage.getItem('token');
+    }
+    return this.token;
+  }
+
   async request<T>(method: string, path: string, body?: unknown, query?: Record<string, string | number | undefined>): Promise<T> {
     const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-    if (this.token) headers.Authorization = `Bearer ${this.token}`;
+    const token = this.authToken();
+    if (token) headers.Authorization = `Bearer ${token}`;
 
     const qs = query
       ? '?' +
@@ -384,7 +395,7 @@ class ApiClient {
 
   exportCsv(path: string): void {
     const url = joinUrl(process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8080/api', path);
-    fetch(url, { headers: this.token ? { Authorization: `Bearer ${this.token}` } : {} })
+    fetch(url, { headers: this.authToken() ? { Authorization: `Bearer ${this.authToken()}` } : {} })
       .then((r) => r.blob())
       .then((blob) => {
         const a = document.createElement('a');

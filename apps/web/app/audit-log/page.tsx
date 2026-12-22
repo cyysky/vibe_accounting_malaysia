@@ -143,17 +143,17 @@ function AuditLogPageInner() {
           {(q.data ?? []).map((e) => (
             <li key={e.id} className="flex items-start gap-3 rounded-md border bg-white p-3">
               <StatusBadge status={actionColor(e.action)} />
-              <div className="min-w-0 flex-1">
+              <div className="min-w-0 flex-1 break-words">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
                   <span className="font-medium">{e.action}</span>
                   <span className="text-slate-500">on</span>
-                  {(() => { const href = entityHref(e.entity, e.entityId); const label = e.entity + "#" + e.entityId.slice(0, 8); return href ? <Link href={href} className="font-mono text-xs text-brand-700 hover:underline">{label}</Link> : <span className="font-mono text-xs text-slate-700">{label}</span>; })()}
+                  {(() => { const href = entityHref(e.entity, e.entityId); const label = e.entity + "#" + e.entityId.slice(0, 8); return href ? <Link href={href} className="break-all font-mono text-xs text-brand-700 hover:underline">{label}</Link> : <span className="break-all font-mono text-xs text-slate-700">{label}</span>; })()}
                   <Link href={"/audit-log?entity=" + encodeURIComponent(e.entity)} className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600 hover:bg-slate-200" title={"Show only " + e.entity + " events"}>
                     filter
                   </Link>
                   {e.user && <span className="text-xs text-slate-500">by {e.user.name ?? e.user.email}</span>}
                 </div>
-                {e.message && <p className="mt-1 text-sm text-slate-600">{e.message}</p>}
+                {e.message && <p className="mt-1 break-words text-sm text-slate-600">{e.message}</p>}
               </div>
               <time className="shrink-0 text-xs text-slate-400">{new Date(e.createdAt).toLocaleString()}</time>
             </li>

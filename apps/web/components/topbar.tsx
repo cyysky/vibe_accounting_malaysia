@@ -1,6 +1,6 @@
 'use client';
 
-import { LogOut, User, ChevronDown, Search, Loader2 } from 'lucide-react';
+import { LogOut, User, ChevronDown, Search, Loader2, Menu } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -40,7 +40,7 @@ interface SearchResults {
   supplierPayments: Array<{ id: string; number: string; supplier?: { name: string } | null; reference?: string | null }>;
 }
 
-export function Topbar() {
+export function Topbar({ onOpenNav }: { onOpenNav?: () => void }) {
   const router = useRouter();
   const [user, setUser] = useState<AuthUser | null>(null);
   const [open, setOpen] = useState(false);
@@ -150,7 +150,16 @@ export function Topbar() {
   })();
 
   return (
-    <header className="flex h-14 items-center justify-between gap-3 border-b bg-white px-4 sm:px-6">
+    <header className="flex h-14 items-center justify-between gap-3 border-b bg-white px-3 sm:px-6">
+      {onOpenNav && (
+        <button
+          onClick={onOpenNav}
+          className="-ml-1 rounded-md p-2 text-slate-600 hover:bg-slate-100 md:hidden"
+          aria-label="Open navigation"
+        >
+          <Menu className="h-5 w-5" />
+        </button>
+      )}
       <div className="flex min-w-0 shrink-0 items-center gap-3">
         <span className="hidden lg:inline text-sm text-slate-500">Vibe Accounting Malaysia</span>
         {healthQ.data && (

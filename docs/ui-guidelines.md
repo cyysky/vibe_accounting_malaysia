@@ -76,6 +76,21 @@ Last run (2026-12-22, seeded invoice at RM 2,394,812.50): 0 overflowing routes a
 1440/1280/1024/900/768/600, 0 overflowing detail pages at 1024/768, 0
 overflowing modals, 0 console errors across 24 routes.
 
+## Mobile navigation
+
+Below `md` the sidebar is hidden, so the topbar shows a menu button
+(`aria-label="Open navigation"`) that opens a left drawer (`MobileSidebar` in
+`components/sidebar.tsx`). The drawer is a `role="dialog"` with a backdrop,
+closes on Escape / backdrop / link click / route change, locks body scroll
+while open, and is rendered only below `md`. The same `SidebarNav` markup is
+shared by the desktop sidebar and the drawer, so active highlighting stays
+identical. At 320px a long audit-log entity label still overflowed; those
+cells now use `break-all` / `break-words`.
+
+Verified with `node scripts/cdp-mobile-nav.mjs` (390/320/768/1024 widths: menu
+visible only below md, drawer opens with 23 links, navigation closes it,
+exactly one active item) and the overflow audit at 390/320 (0 routes).
+
 ### Navigation gotchas
 
 - Use `next/link` for every internal link. A plain `<a href="/payables/...">`

@@ -46,10 +46,14 @@ export class SeedService implements OnApplicationBootstrap {
     });
 
     // --- admin user ---
-    const passwordHash = await bcrypt.hash(adminPassword, 10);
+    // This seed runs on every container start. Re-hashing adminPassword on each
+    // run silently reverted any password change back to the default on the next
+    // restart, so an existing user's hash is reused instead of overwritten.
+    const existingAdmin = await this.prisma.user.findUnique({ where: { email: adminEmail } });
+    const passwordHash = existingAdmin?.passwordHash ?? (await bcrypt.hash(adminPassword, 10));
     await this.prisma.user.upsert({
       where: { email: adminEmail },
-      update: { passwordHash, name: 'Admin', role: Role.OWNER, accountBookId: book.id, active: true },
+      update: { name: 'Admin', role: Role.OWNER, accountBookId: book.id, active: true },
       create: {
         email: adminEmail,
         passwordHash,

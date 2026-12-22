@@ -1,5 +1,5 @@
 # --- deps ---
-FROM node:20-alpine AS deps
+FROM node:26-alpine AS deps
 WORKDIR /repo
 COPY package.json package-lock.json* ./
 COPY apps/web/package.json ./apps/web/
@@ -8,7 +8,7 @@ RUN npm install --no-audit --no-fund --workspaces --include-workspace-root
 
 
 # --- build ---
-FROM node:20-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /repo
 ENV NEXT_TELEMETRY_DISABLED=1
 # Public API base baked into the client bundle (e.g. https://accounting.fmcv.my/api)
@@ -19,6 +19,10 @@ ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 # so a runtime env var cannot change them. Default matches the compose service.
 ARG API_ORIGIN=http://api:3000
 ENV API_ORIGIN=$API_ORIGIN
+# basePath is baked into .next/routes-manifest.json at build time, so the value
+# from infra/.env has to arrive as a build arg. Empty = serve at the domain root.
+ARG NEXT_BASE_PATH=
+ENV NEXT_BASE_PATH=$NEXT_BASE_PATH
 COPY --from=deps /repo/node_modules ./node_modules
 COPY package.json package-lock.json* ./
 COPY apps ./apps
@@ -30,7 +34,7 @@ RUN npm --workspace apps/web run build
 
 
 # --- prod deps ---
-FROM node:20-alpine AS prod-deps
+FROM node:26-alpine AS prod-deps
 WORKDIR /repo
 COPY package.json package-lock.json* ./
 COPY apps/web/package.json ./apps/web/
@@ -39,7 +43,7 @@ RUN npm install --no-audit --no-fund --workspaces --include-workspace-root --omi
 
 
 # --- run ---
-FROM node:20-alpine AS run
+FROM node:26-alpine AS run
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000
 

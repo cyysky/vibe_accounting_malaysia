@@ -5,7 +5,7 @@
 # so we read everything from there, not /app/apps/api/node_modules.
 
 # --- deps (install ALL deps so prisma generate + nest build work) ---
-FROM node:22-alpine AS deps
+FROM node:26-alpine AS deps
 WORKDIR /app
 RUN apk add --no-cache openssl libc6-compat
 # Copy the full set of manifest files needed for the install
@@ -18,7 +18,7 @@ ARG CACHEBUST=2
 RUN echo "CACHEBUST=$CACHEBUST" && npm install --no-audit --no-fund --legacy-peer-deps --install-strategy=hoisted
 
 # --- builder (compile shared + api, run prisma generate) ---
-FROM node:22-alpine AS builder
+FROM node:26-alpine AS builder
 WORKDIR /app
 RUN apk add --no-cache openssl libc6-compat
 COPY --from=deps /app/node_modules ./node_modules
@@ -48,7 +48,7 @@ RUN npx prisma generate --schema=prisma/schema.prisma
 RUN npx nest build
 
 # --- prod-deps (prune devDependencies) ---
-FROM node:22-alpine AS prod-deps
+FROM node:26-alpine AS prod-deps
 WORKDIR /app
 RUN apk add --no-cache openssl libc6-compat
 COPY package.json package-lock.json* ./
@@ -59,7 +59,7 @@ RUN echo "CACHEBUST=$CACHEBUST" && npm install --no-audit --no-fund --omit=dev -
 
 
 # --- tester (run unit tests with all devDeps) ---
-FROM node:22-alpine AS tester
+FROM node:26-alpine AS tester
 WORKDIR /app
 RUN apk add --no-cache openssl libc6-compat
 COPY --from=deps /app/node_modules ./node_modules
@@ -74,10 +74,12 @@ RUN ../../node_modules/.bin/tsc -p tsconfig.json
 WORKDIR /app/apps/api
 ENV DATABASE_URL=postgresql://placeholder:placeholder@localhost:5432/placeholder
 RUN npx prisma generate --schema=prisma/schema.prisma
-CMD ["npx", "jest", "--colors=false"]
+# nestjs 12 is ESM-only; jest needs this flag to require(esm).
+# Matches the `test` script in apps/api/package.json.
+CMD ["node", "--experimental-vm-modules", "../../node_modules/jest/bin/jest.js", "--colors=false"]
 
 # --- runtime ---
-FROM node:22-alpine AS runtime
+FROM node:26-alpine AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
 RUN apk add --no-cache openssl libc6-compat tini curl

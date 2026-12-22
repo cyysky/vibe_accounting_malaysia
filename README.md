@@ -32,7 +32,9 @@ front end, packaged as a self-contained Docker Compose stack.
   Postgres and Redis live on the internal Docker network only.
 - **Idempotent bootstrap seed** — the API auto-seeds a demo account book,
   chart of accounts, tax codes, demo customers / suppliers / items, an
-  opening journal, and an `admin@example.com / ChangeMe!123` user.
+  opening journal, and an `admin@example.com / ChangeMe!123` user. The seed
+  reuses an existing admin password hash, so changing the password survives
+  a container restart.
 - **Persistent state on the host** — Postgres files and uploads live
   under `infra/data/`, surviving `docker compose down` (no `-v`).
 - **Clean Swagger docs** — visit `/api/docs` after starting the stack.

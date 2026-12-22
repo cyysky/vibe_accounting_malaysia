@@ -31,6 +31,7 @@ services:
       dockerfile: apps/web/Dockerfile
       args:
         NEXT_PUBLIC_API_URL: ${PUBLIC_API_URL:-http://localhost:8080/api}
+        NEXT_BASE_PATH: ${NEXT_BASE_PATH:-}
     image: vibe-accounting-malaysia/web:0.1.0
     container_name: vibe-accounting-malaysia-web
     restart: unless-stopped

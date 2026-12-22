@@ -92,7 +92,7 @@ The Dockerfile uses three cache-bust points (`CACHEBUST=1`); bumping
 
 Same workflow with `apps/web/Dockerfile` and the `web` image.
 
-For rapid UI iteration, mount the source directly into a `node:20-alpine`
+For rapid UI iteration, mount the source directly into a `node:26-alpine`
 container running `next dev` (see `docs/operations.md` for the pattern).
 
 ## Tests
@@ -193,7 +193,7 @@ The schema is the source of truth.  To add a column:
 
    ```bash
    docker run --rm --network infra_internal \
-     -v $PWD/apps/api/prisma:/work -w /work node:20-alpine sh -c \
+     -v $PWD/apps/api/prisma:/work -w /work node:26-alpine sh -c \
      "npm install prisma@5.22.0 --no-audit --no-fund && \
       DATABASE_URL=postgresql://vibe:vibe@postgres:5432/vibe \
       ./node_modules/.bin/prisma db push --skip-generate --accept-data-loss"

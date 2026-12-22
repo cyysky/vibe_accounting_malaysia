@@ -33,10 +33,13 @@ async function main(): Promise<void> {
   });
 
   // 2. Admin user
-  const passwordHash = await bcrypt.hash(adminPassword, 10);
+  // Re-running must not reset a password the operator has changed, so an
+  // existing hash is reused rather than overwritten with adminPassword.
+  const existingAdmin = await prisma.user.findUnique({ where: { email: adminEmail } });
+  const passwordHash = existingAdmin?.passwordHash ?? (await bcrypt.hash(adminPassword, 10));
   await prisma.user.upsert({
     where: { email: adminEmail },
-    update: { passwordHash, name: 'Admin', role: Role.OWNER, accountBookId: book.id, active: true },
+    update: { name: 'Admin', role: Role.OWNER, accountBookId: book.id, active: true },
     create: {
       email: adminEmail,
       passwordHash,

@@ -94,12 +94,16 @@ exactly one active item) and the overflow audit at 390/320 (0 routes).
 ### Navigation gotchas
 
 - Use `next/link` for every internal link. A plain `<a href="/payables/...">`
-  ignores `basePath` (`/vibe`), so clicking a table name left the app and hit
-  the port-80 selector page. All list tables (payables, receivables, debit /
-  credit notes, payments, purchase, sales, recurring) now use `<Link>`.
-- Same for raw `fetch`: build URLs from `NEXT_PUBLIC_API_URL` (which includes
-  the `/vibe/api` prefix), not a hard-coded `/api/...` (audit-log CSV export
-  and the recurring invoice preview had this bug).
+  ignores `basePath`, so when the app is served under a prefix the link leaves
+  the app. All list tables (payables, receivables, debit / credit notes,
+  payments, purchase, sales, recurring) now use `<Link>`.
+- Same for raw `fetch`: build URLs from `NEXT_PUBLIC_API_URL`, not a hard-coded
+  `/api/...` (audit-log CSV export and the recurring invoice preview had this
+  bug).
+- `basePath` comes from `NEXT_BASE_PATH` in `infra/.env` and is **baked in at
+  build time** (it lands in `.next/routes-manifest.json`), so changing it
+  requires `docker compose build web`, not just a restart. The default is
+  empty, which serves the app at the domain root.
 - The sidebar highlights exactly one item: the most specific href matching the
   current path (prefix matching lit up both `Supplier Bills` and `Supplier
   Payments` on `/payables/payments`).
@@ -111,9 +115,15 @@ exactly one active item) and the overflow audit at 390/320 (0 routes).
 - `ApiClient.request` resolves the token lazily via `authToken()`, falling back
   to `localStorage` so queries fired before `ProtectedShell`'s effect do not
   return 401 on first load.
-- The liveness probe hits `/vibe/health` (outside the `/api` prefix); the Next
+- The liveness probe hits `/health` (outside the `/api` prefix); the Next
   rewrite in `next.config.mjs` maps it to NestJS `/health`. Without it the
-  topbar shows Offline and logs a 404 on every route.
+  topbar shows Offline and logs a 404 on every route. Under a non-empty
+  `NEXT_BASE_PATH` the probe path is prefixed accordingly.
+- The rewrite target comes from `API_ORIGIN`, also baked at build time. Its
+  default in `next.config.mjs` is `http://127.0.0.1:3004`, a host dev port
+  that does not exist inside the container, so compose passes
+  `API_ORIGIN=http://api:3000` as a build arg. A runtime env var cannot
+  change either value.
 - The audit scripts must run against a logged-in tab. After a restart or token
   expiry, run `cdp-login.mjs` (it refreshes the token and reloads).
 - A JS confirm dialog left open blocks the tab for all CDP calls; dismiss it via

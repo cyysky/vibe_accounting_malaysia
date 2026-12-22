@@ -9,6 +9,7 @@ import { Button } from "../../components/ui/Button";
 import { Modal } from "../../components/ui/Modal";
 import { DataTable } from "../../components/ui/DataTable";
 import { PageHeader } from "../../components/ui/PageHeader";
+import Link from "next/link";
 import { useToast } from "../../components/ui/Toast";
 import { StatusBadge } from "../../components/ui/StatusBadge";
 
@@ -179,7 +180,7 @@ export default function RecurringPage() {
           </div>
         }
         columns={[
-          { key: "name", header: "Template", render: (r) => <a href={'/recurring/' + r.id} className="font-medium text-brand-700 hover:underline">{r.name}</a> },
+          { key: "name", header: "Template", render: (r) => <Link href={'/recurring/' + r.id} className="font-medium text-brand-700 hover:underline">{r.name}</Link> },
           { key: "customer", header: "Customer", render: (r) => r.customer?.name ?? "-" },
           { key: "frequency", header: "Frequency", render: (r) => <StatusBadge status={r.frequency} /> },
           { key: "nextRun", header: "Next run" },
@@ -192,7 +193,8 @@ export default function RecurringPage() {
                 <button
                   onClick={async () => {
                     const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null;
-                    const res = await fetch(`/api/recurring/${r.id}/preview?count=5`, {
+          const apiBase = process.env.NEXT_PUBLIC_API_URL ?? "/api";
+          const res = await fetch(`${apiBase}/recurring/${r.id}/preview?count=5`, {
                       headers: token ? { Authorization: `Bearer ${token}` } : {},
                     });
                     const body = await res.json();

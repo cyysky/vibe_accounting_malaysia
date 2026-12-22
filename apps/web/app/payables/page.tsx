@@ -1,6 +1,7 @@
 'use client';
 
 import { Suspense, useState } from 'react';
+import Link from "next/link";
 import { useSearchParams } from 'next/navigation';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
@@ -114,7 +115,7 @@ function PayablesPageInner() {
           empty="No suppliers yet."
           columns={[
             { key: 'code', header: 'Code', render: (s) => <span className="font-mono text-xs">{s.code}</span> },
-            { key: 'name', header: 'Name', render: (s) => <a href={'/payables/suppliers/' + s.id} className="font-medium text-brand-700 hover:underline">{s.name}</a> },
+            { key: 'name', header: 'Name', render: (s) => <Link href={'/payables/suppliers/' + s.id} className="font-medium text-brand-700 hover:underline">{s.name}</Link> },
             { key: 'taxId', header: 'TIN', render: (s) => s.taxId ?? '—' },
             { key: 'currency', header: 'Currency', render: (s) => s.currency },
             { key: 'outstanding', header: 'Outstanding', align: 'right', render: (s) => fmt(s.outstanding) },
@@ -152,7 +153,7 @@ function PayablesPageInner() {
             <span>
               Filtered by supplier. Showing bills for: <strong>{(suppliers.data ?? []).find((s) => s.id === supplierFilter)?.name ?? supplierFilter}</strong>
             </span>
-            <a href="/payables" className="text-brand-700 hover:underline">Clear filter</a>
+            <Link href="/payables" className="text-brand-700 hover:underline">Clear filter</Link>
           </div>
         )}
         <h2 className="mb-2 text-sm font-semibold text-slate-700">Bills</h2>
@@ -162,8 +163,8 @@ function PayablesPageInner() {
           rowKey={(i) => i.id}
           empty="No bills yet."
           columns={[
-            { key: 'number', header: 'Number', render: (i) => <a href={`/payables/${i.id}`} className="flex items-center gap-1 font-mono text-xs text-brand-700 hover:underline"><FileText className="h-3.5 w-3.5" /> {i.number}</a> },
-            { key: 'supplier', header: 'Supplier', render: (i) => <a href={'/payables/suppliers/' + i.supplierId} className="text-brand-700 hover:underline">{i.supplierName}</a> },
+            { key: 'number', header: 'Number', render: (i) => <Link href={`/payables/${i.id}`} className="flex items-center gap-1 font-mono text-xs text-brand-700 hover:underline"><FileText className="h-3.5 w-3.5" /> {i.number}</Link> },
+            { key: 'supplier', header: 'Supplier', render: (i) => <Link href={'/payables/suppliers/' + i.supplierId} className="text-brand-700 hover:underline">{i.supplierName}</Link> },
             { key: 'date', header: 'Date', render: (i) => i.date },
             { key: 'due', header: 'Due', render: (i) => i.dueDate },
             { key: 'total', header: 'Total', align: 'right', render: (i) => fmt(i.total) },

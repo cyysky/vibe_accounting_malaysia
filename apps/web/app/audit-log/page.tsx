@@ -28,7 +28,10 @@ function buildExportHref(entity: string, action: string, since: string): string 
   if (entity) params.push("entity=" + encodeURIComponent(entity));
   if (action) params.push("action=" + encodeURIComponent(action));
   if (since) params.push("since=" + encodeURIComponent(since));
-  return params.length ? "/api/audit-log/export.csv?" + params.join("&") : "/api/audit-log/export.csv";
+  // NEXT_PUBLIC_API_URL already carries the deployment prefix (e.g. /vibe/api).
+  const apiBase = process.env.NEXT_PUBLIC_API_URL ?? "/api";
+  const base = `${apiBase}/audit-log/export.csv`;
+  return params.length ? base + "?" + params.join("&") : base;
 }
 
 function AuditLogPageInner() {
@@ -109,12 +112,12 @@ function AuditLogPageInner() {
                 Clear
               </button>
             )}
-            <a
+            <Link
               className="inline-flex items-center gap-1 rounded-md border bg-white px-3 py-2 text-sm hover:bg-slate-50"
               href={buildExportHref(entity, action, since)}
             >
               <Download className="h-3.5 w-3.5" /> Export CSV
-            </a>
+            </Link>
           </div>
         }
       />

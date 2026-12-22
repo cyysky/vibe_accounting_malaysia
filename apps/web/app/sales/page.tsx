@@ -1,5 +1,7 @@
 'use client';
 
+
+import Link from "next/link";
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
@@ -69,7 +71,7 @@ export default function SalesPage() {
         rowKey={(o) => o.id}
         empty="No sales orders yet."
         columns={[
-          { key: 'number', header: 'Number', render: (o) => <a href={'/sales/' + o.id} className="font-mono text-xs text-brand-700 hover:underline">{o.number}</a> },
+          { key: 'number', header: 'Number', render: (o) => <Link href={'/sales/' + o.id} className="font-mono text-xs text-brand-700 hover:underline">{o.number}</Link> },
           { key: 'customer', header: 'Customer', render: (o) => o.customerName },
           { key: 'date', header: 'Date', render: (o) => o.date },
           { key: 'total', header: 'Total', align: 'right', render: (o) => fmt(o.total) },

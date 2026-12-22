@@ -1,6 +1,7 @@
 'use client';
 
 import { Suspense, useState } from 'react';
+import Link from "next/link";
 import { useSearchParams } from 'next/navigation';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
@@ -122,7 +123,7 @@ function ReceivablesPageInner() {
           empty="No customers yet — click New Customer to get started."
           columns={[
             { key: 'code', header: 'Code', render: (c) => <span className="font-mono text-xs">{c.code}</span> },
-            { key: 'name', header: 'Name', render: (c) => <a href={'/receivables/customers/' + c.id} className="font-medium text-brand-700 hover:underline">{c.name}</a> },
+            { key: 'name', header: 'Name', render: (c) => <Link href={'/receivables/customers/' + c.id} className="font-medium text-brand-700 hover:underline">{c.name}</Link> },
             { key: 'taxId', header: 'TIN', render: (c) => c.taxId ?? '—' },
             { key: 'currency', header: 'Currency', render: (c) => c.currency },
             { key: 'creditLimit', header: 'Credit Limit', align: 'right', render: (c) => fmt(c.creditLimit) },
@@ -166,14 +167,14 @@ function ReceivablesPageInner() {
             <span>
               Filtered by customer. Showing invoices for: <strong>{(customers.data ?? []).find((c) => c.id === customerFilter)?.name ?? customerFilter}</strong>
             </span>
-            <a href="/receivables" className="text-brand-700 hover:underline">Clear filter</a>
+            <Link href="/receivables" className="text-brand-700 hover:underline">Clear filter</Link>
           </div>
         )}
         <div className="mb-2 flex items-end justify-between">
           <h2 className="text-sm font-semibold text-slate-700">Invoices</h2>
-          <a href="/sales/new" className="text-sm text-brand-700 hover:underline">
+          <Link href="/sales/new" className="text-sm text-brand-700 hover:underline">
             Create invoice →
-          </a>
+          </Link>
         </div>
         <DataTable
           data={invoices.data?.data ?? []}
@@ -185,12 +186,12 @@ function ReceivablesPageInner() {
               key: 'number',
               header: 'Number',
               render: (i: CustomerInvoice) => (
-                <a href={`/receivables/${i.id}`} className="flex items-center gap-1 font-mono text-xs text-brand-700 hover:underline">
+                <Link href={`/receivables/${i.id}`} className="flex items-center gap-1 font-mono text-xs text-brand-700 hover:underline">
                   <FileText className="h-3.5 w-3.5" /> {i.number}
-                </a>
+                </Link>
               ),
             },
-            { key: 'customer', header: 'Customer', render: (i) => <a href={'/receivables/customers/' + i.customerId} className="text-brand-700 hover:underline">{i.customerName}</a> },
+            { key: 'customer', header: 'Customer', render: (i) => <Link href={'/receivables/customers/' + i.customerId} className="text-brand-700 hover:underline">{i.customerName}</Link> },
             { key: 'date', header: 'Date', render: (i) => i.date },
             { key: 'due', header: 'Due', render: (i) => i.dueDate },
             { key: 'total', header: 'Total', align: 'right', render: (i) => fmt(i.total) },

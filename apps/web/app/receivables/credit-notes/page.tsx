@@ -1,5 +1,7 @@
 "use client";
 
+
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus, Trash2, FileMinus2, Receipt } from "lucide-react";
@@ -232,10 +234,10 @@ export default function CreditNotesPage() {
           </div>
         }
         columns={[
-          { key: "number", header: "Number", render: (r) => <a href={"/receivables/credit-notes/" + r.id} className="font-mono text-brand-700 hover:underline">{r.number}</a> },
+          { key: "number", header: "Number", render: (r) => <Link href={"/receivables/credit-notes/" + r.id} className="font-mono text-brand-700 hover:underline">{r.number}</Link> },
           { key: "date", header: "Date", render: (r) => r.date },
           { key: "customer", header: "Customer", render: (r) => r.customer?.name ?? "-" },
-          { key: "invoice", header: "Invoice", render: (r) => r.invoice ? <a href={'/receivables/' + r.invoice.id} className="font-mono text-xs text-brand-700 hover:underline">{r.invoice.number}</a> : "—" },
+          { key: "invoice", header: "Invoice", render: (r) => r.invoice ? <Link href={'/receivables/' + r.invoice.id} className="font-mono text-xs text-brand-700 hover:underline">{r.invoice.number}</Link> : "—" },
           { key: "reason", header: "Reason" },
           { key: "status", header: "Status", render: (r) => <StatusBadge status={r.status} /> },
           { key: "total", header: "Total", align: "right", render: (r) => <span className="tabular-nums">{fmt(Number(r.total))}</span> },

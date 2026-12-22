@@ -91,6 +91,13 @@ const sections = [
 
 export function Sidebar() {
   const path = usePathname();
+  // Highlight only the most specific matching item. Plain prefix matching lit up
+  // several entries at once (/payables/payments also matched /payables).
+  const matches = (href: string) => path === href || (path?.startsWith(href + "/") ?? false);
+  const activeHref = sections
+    .flatMap((s) => s.items.map((i) => i.href))
+    .filter(matches)
+    .sort((a, b) => b.length - a.length)[0];
   return (
     <aside className="hidden w-64 shrink-0 flex-col border-r bg-white md:flex">
       <div className="flex h-14 items-center gap-2 border-b px-4">
@@ -109,7 +116,7 @@ export function Sidebar() {
             <div className="flex flex-col gap-0.5">
               {section.items.map((item) => {
                 const Icon = item.icon;
-                const active = path === item.href || path?.startsWith(item.href + "/");
+                const active = item.href === activeHref;
                 return (
                   <Link
                     key={item.href}

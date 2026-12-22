@@ -200,9 +200,9 @@ export default function InvoiceDetailPage() {
               <Send className="h-4 w-4" /> Submit to MyInvois
             </Button>
             {inv.einvoiceUuid && (
-              <a className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-slate-700" href="/einvoice/submissions">
+              <Link className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-slate-700" href="/einvoice/submissions">
                 <ExternalLink className="h-3 w-3" /> Submissions
-              </a>
+              </Link>
             )}
           </div>
           {submitSuccess && <p className="mt-3 text-sm text-emerald-700">{submitSuccess}</p>}

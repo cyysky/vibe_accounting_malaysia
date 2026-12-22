@@ -76,6 +76,21 @@ Last run (2026-12-22, seeded invoice at RM 2,394,812.50): 0 overflowing routes a
 1440/1280/1024/900/768/600, 0 overflowing detail pages at 1024/768, 0
 overflowing modals, 0 console errors across 24 routes.
 
+### Navigation gotchas
+
+- Use `next/link` for every internal link. A plain `<a href="/payables/...">`
+  ignores `basePath` (`/vibe`), so clicking a table name left the app and hit
+  the port-80 selector page. All list tables (payables, receivables, debit /
+  credit notes, payments, purchase, sales, recurring) now use `<Link>`.
+- Same for raw `fetch`: build URLs from `NEXT_PUBLIC_API_URL` (which includes
+  the `/vibe/api` prefix), not a hard-coded `/api/...` (audit-log CSV export
+  and the recurring invoice preview had this bug).
+- The sidebar highlights exactly one item: the most specific href matching the
+  current path (prefix matching lit up both `Supplier Bills` and `Supplier
+  Payments` on `/payables/payments`).
+- Check with `node scripts/cdp-linkscan.mjs` (0 un-prefixed internal links) and
+  `node scripts/cdp-linktest.mjs` (one active sidebar item per route).
+
 ### Session and health gotchas
 
 - `ApiClient.request` resolves the token lazily via `authToken()`, falling back

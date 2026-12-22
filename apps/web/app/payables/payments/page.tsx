@@ -1,5 +1,7 @@
 "use client";
 
+
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus, Wallet } from "lucide-react";
@@ -195,12 +197,12 @@ export default function SupplierPaymentsPage() {
           </div>
         }
         columns={[
-          { key: "number", header: "Payment #", render: (r) => <a href={"/payables/payments/" + r.id} className="font-mono text-brand-700 hover:underline">{r.number}</a> },
+          { key: "number", header: "Payment #", render: (r) => <Link href={"/payables/payments/" + r.id} className="font-mono text-brand-700 hover:underline">{r.number}</Link> },
           { key: "date", header: "Date" },
           { key: "supplier", header: "Supplier", render: (r) => r.supplier?.name ?? "-" },
           { key: "method", header: "Method", render: (r) => <StatusBadge status={r.method} /> },
           { key: "amount", header: "Amount", align: "right", render: (r) => <span className="tabular-nums">{fmt(Number(r.amount))}</span> },
-          { key: "applied", header: "Applied to", render: (r) => r.applications.length === 0 ? "—" : r.applications.map((a) => a.invoice ? <a key={a.invoice.id} href={'/payables/' + a.invoice.id} className="font-mono text-xs text-brand-700 hover:underline mr-1">{a.invoice.number}</a> : null) },
+          { key: "applied", header: "Applied to", render: (r) => r.applications.length === 0 ? "—" : r.applications.map((a) => a.invoice ? <Link key={a.invoice.id} href={'/payables/' + a.invoice.id} className="font-mono text-xs text-brand-700 hover:underline mr-1">{a.invoice.number}</Link> : null) },
           { key: "status", header: "Status", render: (r) => <StatusBadge status={r.status} /> },
         ]}
       />

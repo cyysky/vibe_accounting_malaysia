@@ -173,7 +173,7 @@ export default function EinvoiceSubmissionsPage() {
           <Send className="h-4 w-4" /> How to submit a new e-invoice
         </div>
         <p className="mt-1">
-          Open an issued <a href="/receivables" className="text-brand-700 underline">AR invoice</a>, then click <em>Submit to MyInvois</em>.  Make sure a SANDBOX configuration exists above and the invoice has a customer with a TIN.
+          Open an issued <Link href="/receivables" className="text-brand-700 underline">AR invoice</Link>, then click <em>Submit to MyInvois</em>.  Make sure a SANDBOX configuration exists above and the invoice has a customer with a TIN.
         </p>
       </div>
     </div>

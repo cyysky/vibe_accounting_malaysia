@@ -1,5 +1,12 @@
 import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { PrismaClient } from '@prisma/client';
+import { PrismaPg } from '@prisma/adapter-pg';
+
+function connectionString(): string {
+  const url = process.env.DATABASE_URL;
+  if (!url) throw new Error('DATABASE_URL is not set');
+  return url;
+}
 
 @Injectable()
 export class PrismaService extends PrismaClient implements OnModuleInit, OnModuleDestroy {
@@ -7,6 +14,9 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
 
   constructor() {
     super({
+      // Prisma 7: the client no longer reads DATABASE_URL itself; the pg driver
+      // adapter carries the connection.
+      adapter: new PrismaPg({ connectionString: connectionString() }),
       log: [
         { emit: 'event', level: 'error' },
         { emit: 'event', level: 'warn' },

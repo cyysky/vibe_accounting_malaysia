@@ -15,7 +15,7 @@ import { Field, Input, Badge } from '../../../components/ui/Form';
 import { PageHeader } from '../../../components/ui/PageHeader';
 
 const fySchema = z.object({
-  year: z.coerce.number().int().min(1900),
+  year: z.coerce.number<number>().int().min(1900),
   startDate: z.string().min(1, 'Required'),
   endDate: z.string().min(1, 'Required'),
 });

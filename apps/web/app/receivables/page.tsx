@@ -32,7 +32,7 @@ const customerSchema = z.object({
   postalCode: z.string().optional(),
   country: z.string().min(1, 'Required'),
   currency: z.string().min(1, 'Required'),
-  creditLimit: z.coerce.number().min(0),
+  creditLimit: z.coerce.number<number>().min(0),
 });
 type CustomerForm = z.infer<typeof customerSchema>;
 

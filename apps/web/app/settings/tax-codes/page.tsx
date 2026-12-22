@@ -17,7 +17,7 @@ import { PageHeader } from '../../../components/ui/PageHeader';
 const taxCodeSchema = z.object({
   code: z.string().min(1, 'Required'),
   name: z.string().min(1, 'Required'),
-  rate: z.coerce.number().min(0).max(1, 'Rate must be between 0 and 1'),
+  rate: z.coerce.number<number>().min(0).max(1, 'Rate must be between 0 and 1'),
   description: z.string().optional(),
 });
 type TaxCodeForm = z.infer<typeof taxCodeSchema>;

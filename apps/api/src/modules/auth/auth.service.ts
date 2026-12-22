@@ -45,6 +45,20 @@ export class AuthService {
     return this.toAuthUser(u);
   }
 
+  async changePassword(
+    userId: string,
+    currentPassword: string,
+    newPassword: string,
+  ): Promise<{ ok: true }> {
+    const user = await this.prisma.user.findUnique({ where: { id: userId } });
+    if (!user || !user.active) throw new UnauthorizedException();
+    const ok = await bcrypt.compare(currentPassword, user.passwordHash);
+    if (!ok) throw new BadRequestException('Current password is incorrect');
+    const passwordHash = await bcrypt.hash(newPassword, 10);
+    await this.prisma.user.update({ where: { id: userId }, data: { passwordHash } });
+    return { ok: true };
+  }
+
   async listUsers(): Promise<AuthUser[]> {
     const users = await this.prisma.user.findMany({ orderBy: { createdAt: 'asc' } });
     return users.map((u) => this.toAuthUser(u));

@@ -1,12 +1,16 @@
 'use client';
 
-import { LogOut, User, ChevronDown, Search, Loader2, Menu } from 'lucide-react';
+import { LogOut, User, ChevronDown, Search, Loader2, Menu, KeyRound } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { api } from '../lib/api';
 import type { AuthUser } from '../lib/api';
+import { Modal } from './ui/Modal';
+import { Field, Input } from './ui/Form';
+import { Button } from './ui/Button';
+import { useToast } from './ui/Toast';
 
 
 type SearchHit =
@@ -47,7 +51,37 @@ export function Topbar({ onOpenNav }: { onOpenNav?: () => void }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [activeIdx, setActiveIdx] = useState(0);
+  const [pwOpen, setPwOpen] = useState(false);
+  const [pwCurrent, setPwCurrent] = useState('');
+  const [pwNext, setPwNext] = useState('');
+  const [pwConfirm, setPwConfirm] = useState('');
+  const [pwError, setPwError] = useState<string | null>(null);
   const searchRef = useRef<HTMLDivElement | null>(null);
+  const toast = useToast();
+
+  const changePw = useMutation({
+    mutationFn: () => api.changePassword(pwCurrent, pwNext),
+    onSuccess: () => {
+      toast.success('Password changed', 'Use your new password the next time you sign in.');
+      setPwOpen(false);
+      setPwCurrent('');
+      setPwNext('');
+      setPwConfirm('');
+      setPwError(null);
+    },
+    onError: (e: Error) => {
+      setPwError(e.message);
+      toast.error('Change password failed', e.message);
+    },
+  });
+
+  function submitPassword() {
+    setPwError(null);
+    if (!pwCurrent) { setPwError('Enter your current password.'); return; }
+    if (pwNext.length < 8) { setPwError('New password must be at least 8 characters.'); return; }
+    if (pwNext !== pwConfirm) { setPwError('New passwords do not match.'); return; }
+    changePw.mutate();
+  }
 
   useEffect(() => {
     setUser(api.getUser());
@@ -280,6 +314,16 @@ export function Topbar({ onOpenNav }: { onOpenNav?: () => void }) {
               Signed in as <span className="font-medium text-slate-700">{user?.name ?? user?.email}</span>
             </div>
             <button
+              onClick={() => {
+                setOpen(false);
+                setPwError(null);
+                setPwOpen(true);
+              }}
+              className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-50"
+            >
+              <KeyRound className="h-4 w-4" /> Change password
+            </button>
+            <button
               onClick={logout}
               className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-rose-600 hover:bg-rose-50"
             >
@@ -288,6 +332,50 @@ export function Topbar({ onOpenNav }: { onOpenNav?: () => void }) {
           </div>
         )}
       </div>
+
+      <Modal
+        open={pwOpen}
+        onClose={() => setPwOpen(false)}
+        title="Change password"
+        footer={
+          <>
+            <Button variant="secondary" onClick={() => setPwOpen(false)}>
+              Cancel
+            </Button>
+            <Button variant="primary" loading={changePw.isPending} onClick={submitPassword}>
+              Update password
+            </Button>
+          </>
+        }
+      >
+        <div className="space-y-4">
+          <Field label="Current password" required>
+            <Input
+              type="password"
+              value={pwCurrent}
+              onChange={(e) => setPwCurrent(e.target.value)}
+              autoComplete="current-password"
+            />
+          </Field>
+          <Field label="New password" required hint="At least 8 characters.">
+            <Input
+              type="password"
+              value={pwNext}
+              onChange={(e) => setPwNext(e.target.value)}
+              autoComplete="new-password"
+            />
+          </Field>
+          <Field label="Confirm new password" required>
+            <Input
+              type="password"
+              value={pwConfirm}
+              onChange={(e) => setPwConfirm(e.target.value)}
+              autoComplete="new-password"
+            />
+          </Field>
+          {pwError && <p className="text-sm text-rose-600">{pwError}</p>}
+        </div>
+      </Modal>
     </header>
   );
 }

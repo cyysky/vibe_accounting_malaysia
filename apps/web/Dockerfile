@@ -11,6 +11,9 @@ RUN npm install --no-audit --no-fund --workspaces --include-workspace-root
 FROM node:20-alpine AS build
 WORKDIR /repo
 ENV NEXT_TELEMETRY_DISABLED=1
+# Public API base baked into the client bundle (e.g. https://accounting.fmcv.my/api)
+ARG NEXT_PUBLIC_API_URL=http://localhost:8080/api
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 COPY --from=deps /repo/node_modules ./node_modules
 COPY package.json package-lock.json* ./
 COPY apps ./apps

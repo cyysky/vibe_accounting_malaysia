@@ -20,6 +20,11 @@ export interface LoginRequest {
   accountBookId?: ID;
 }
 
+export interface ChangePasswordRequest {
+  currentPassword: string;
+  newPassword: string;
+}
+
 export interface AuthResponse {
   accessToken: string;
   refreshToken: string;

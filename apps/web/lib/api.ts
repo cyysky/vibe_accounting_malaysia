@@ -393,6 +393,10 @@ class ApiClient {
     return this.request<{ ok: true }>('DELETE', `/auth/users/${id}`);
   }
 
+  changePassword(currentPassword: string, newPassword: string): Promise<{ ok: true }> {
+    return this.request<{ ok: true }>('PATCH', '/auth/password', { currentPassword, newPassword });
+  }
+
   exportCsv(path: string): void {
     const url = joinUrl(process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8080/api', path);
     fetch(url, { headers: this.authToken() ? { Authorization: `Bearer ${this.authToken()}` } : {} })

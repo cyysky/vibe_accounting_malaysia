@@ -55,6 +55,16 @@ class UpdateUserDto {
   active?: boolean;
 }
 
+class ChangePasswordDto {
+  @IsString()
+  @MinLength(1)
+  currentPassword!: string;
+
+  @IsString()
+  @MinLength(8)
+  newPassword!: string;
+}
+
 @ApiTags('auth')
 @Controller('auth')
 export class AuthController {
@@ -77,6 +87,19 @@ export class AuthController {
   @Get('profile')
   profile(@CurrentUser() user: AuthUser): Promise<AuthUser> {
     return this.auth.profile(user.id);
+  }
+
+  @ApiOperation({ summary: 'Change the current user password' })
+  @ApiResponse({ status: 200, description: 'Password updated.' })
+  @ApiResponse({ status: 400, description: 'Current password is incorrect.' })
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @Patch('password')
+  changePassword(
+    @CurrentUser() user: AuthUser,
+    @Body() dto: ChangePasswordDto,
+  ): Promise<{ ok: true }> {
+    return this.auth.changePassword(user.id, dto.currentPassword, dto.newPassword);
   }
 
   @ApiBearerAuth()

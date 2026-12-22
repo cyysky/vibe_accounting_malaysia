@@ -14,6 +14,11 @@ ENV NEXT_TELEMETRY_DISABLED=1
 # Public API base baked into the client bundle (e.g. https://accounting.fmcv.my/api)
 ARG NEXT_PUBLIC_API_URL=http://localhost:8080/api
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
+# next.config.mjs resolves its /vibe/health and /vibe/api/* rewrites from
+# API_ORIGIN at build time and bakes the targets into .next/routes-manifest.json,
+# so a runtime env var cannot change them. Default matches the compose service.
+ARG API_ORIGIN=http://api:3000
+ENV API_ORIGIN=$API_ORIGIN
 COPY --from=deps /repo/node_modules ./node_modules
 COPY package.json package-lock.json* ./
 COPY apps ./apps

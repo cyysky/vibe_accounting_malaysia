@@ -26,14 +26,23 @@ COPY --from=deps /app/packages ./packages
 COPY --from=deps /app/apps/api/package.json ./apps/api/package.json
 COPY --from=deps /app/apps/api/tsconfig.json ./apps/api/tsconfig.json
 COPY --from=deps /app/apps/api/nest-cli.json ./apps/api/nest-cli.json
+# api's deps (nestjs 12 + config/jwt/passport) install under apps/api/node_modules.
+COPY --from=deps /app/apps/api/node_modules ./apps/api/node_modules
 COPY --from=deps /app/package.json ./package.json
 ARG CACHEBUST_SRC=2
 RUN echo "CACHEBUST_SRC=$CACHEBUST_SRC"
 COPY packages ./packages
 COPY apps ./apps
 WORKDIR /app/packages/shared
-RUN npx tsc -p tsconfig.json
+# npx here resolves to the nested packages/shared/node_modules/typescript (5.9.3),
+# while apps/web builds with the hoisted 6.0.3. Pin the root tsc so one tsconfig
+# is not compiled by two TypeScript versions.
+RUN ../../node_modules/.bin/tsc -p tsconfig.json
 WORKDIR /app/apps/api
+# Prisma 7's prisma.config.ts reads datasource.url via env('DATABASE_URL') and
+# requires it present even for `generate` (which never connects). The real DSN is
+# injected at runtime by docker-compose.
+ENV DATABASE_URL=postgresql://placeholder:placeholder@localhost:5432/placeholder
 # Generate the Prisma client
 RUN npx prisma generate --schema=prisma/schema.prisma
 RUN npx nest build
@@ -54,11 +63,16 @@ FROM node:22-alpine AS tester
 WORKDIR /app
 RUN apk add --no-cache openssl libc6-compat
 COPY --from=deps /app/node_modules ./node_modules
+COPY --from=deps /app/apps/api/node_modules ./apps/api/node_modules
 COPY packages ./packages
 COPY apps ./apps
 WORKDIR /app/packages/shared
-RUN npx tsc -p tsconfig.json
+# npx here resolves to the nested packages/shared/node_modules/typescript (5.9.3),
+# while apps/web builds with the hoisted 6.0.3. Pin the root tsc so one tsconfig
+# is not compiled by two TypeScript versions.
+RUN ../../node_modules/.bin/tsc -p tsconfig.json
 WORKDIR /app/apps/api
+ENV DATABASE_URL=postgresql://placeholder:placeholder@localhost:5432/placeholder
 RUN npx prisma generate --schema=prisma/schema.prisma
 CMD ["npx", "jest", "--colors=false"]
 
@@ -69,6 +83,7 @@ ENV NODE_ENV=production
 RUN apk add --no-cache openssl libc6-compat tini curl
 
 COPY --from=prod-deps /app/node_modules ./node_modules
+COPY --from=prod-deps /app/apps/api/node_modules ./apps/api/node_modules
 COPY --from=prod-deps /app/packages/shared/package.json ./packages/shared/package.json
 COPY --from=builder  /app/packages/shared/dist ./packages/shared/dist
 COPY --from=builder  /app/apps/api/dist ./apps/api/dist

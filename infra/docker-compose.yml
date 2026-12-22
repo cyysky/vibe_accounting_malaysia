@@ -36,6 +36,10 @@ services:
     restart: unless-stopped
     environment:
       NEXT_PUBLIC_API_URL: http://nginx/api
+      # next.config.mjs rewrites /vibe/health and /vibe/api/* to API_ORIGIN.
+      # Without it the default is http://127.0.0.1:3004 (a host dev port that
+      # does not exist in the container) -> ECONNREFUSED -> HTTP 500.
+      API_ORIGIN: http://api:3000
       PORT: 3000
     depends_on:
       - api

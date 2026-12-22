@@ -139,10 +139,11 @@ cd C:\Users\RDP11\.openclaw\workspace
 .\start-all.ps1
 ```
 
+- Choice page: <http://localhost/> — picks between the two apps.
 - Vibe Accounting web: <http://localhost/vibe/> (direct: `http://localhost:3003/vibe/`)
 - Vibe Accounting API: `http://localhost:3004/api` (Swagger: `/api/docs`)
 - PostgreSQL 18 on `127.0.0.1:5433`, database `vibe`, user `vibe` / `vibe`
-- The selector on port 80 routes `vibe.local.gigaleon.com.my` (and `/vibe/*`) to Vibe Accounting; everything else (e.g. `rdp11.local.gigaleon.com.my`) goes to the Gigaleon Internal Business app.
+- The selector on port 80 serves a choice page at `/` and routes `/gigaleon/*` and `/vibe/*` to the two apps (previously it guessed from the Host header).
 
 Sign in with `admin@example.com` / `ChangeMe!123`.
 

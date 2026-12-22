@@ -27,6 +27,52 @@ in mind when touching the UI.
 - **Progressive enhancement.** The choice page works without JavaScript; the
   transition script only upgrades the navigation.
 
+## Layout rules (from the 2026-12 UI audit)
+
+Fixed column counts broke the app at laptop widths: once the 256px sidebar is
+subtracted at 1024px, `md:grid-cols-5` / `lg:grid-cols-6` leave ~100px tracks
+and KPI amounts such as `RM 508,190` clip. Use the shared fluid grids in
+`app/globals.css` instead of fixed column counts for card grids:
+
+- `.stat-grid` - detail-page stat cards, `minmax(11rem, 1fr)`.
+- `.kpi-grid` - dashboard KPIs, `minmax(11.5rem, 1fr)`.
+- `.action-grid` - quick-action tiles, `minmax(13rem, 1fr)`.
+
+They use `repeat(auto-fill, minmax(min(100%, N), 1fr))`, so cards reflow to
+fewer columns instead of squeezing text, and never overflow under ~320px.
+
+Shell rules:
+
+- The content column next to the sidebar needs `min-w-0`; without it a wide
+  table sets the flex item's min-content width and pushes the whole page
+  sideways (`Dashboard`, `Receivables`, `Stock` used to scroll horizontally at
+  1024px).
+- `main` already has `overflow-x-hidden`, so tables scroll inside their own
+  `overflow-x-auto` wrapper once the column is constrained.
+- The topbar trims secondary labels with breakpoints (`Vibe Accounting
+  Malaysia` and the user email/role only show at `lg`, the search field keeps
+  `min-w-0 flex-1`). At 768px and below the sidebar is hidden.
+- `DataTable` and the dashboard tables wrap in `overflow-x-auto`; numerical
+  cells use `tabular-nums` and right alignment so amounts line up.
+
+### Auditing
+
+The overflow audit runs over CDP against the OpenClaw-managed Edge
+(`CDP_PORT`, default 18800). Each route is measured at 1440/1280/1024/900/768/
+600px; an element counts as overflowing when `scrollWidth > clientWidth + 2`
+with `overflow-x: visible`. Console errors are checked separately.
+
+```sh
+node scripts/ui-audit.mjs 1024            # all sidebar routes
+node scripts/ui-audit.mjs 1024 /reports  # one or more routes
+node scripts/ui-audit-details.mjs 1024    # detail pages discovered from list pages
+node scripts/ui-audit-modal.mjs 1024      # each page's primary "New ..." modal
+node scripts/seed-ui-smoke.mjs            # large-value invoice so detail pages have data
+```
+
+Last run (2026-12-22): 0 overflowing routes at 1440/1280/1024/900/768/600,
+0 overflowing detail pages, 0 overflowing modals.
+
 ## Reference
 
 - Modern web guidance: <https://developer.chrome.com/docs/modern-web-guidance>

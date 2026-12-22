@@ -150,9 +150,9 @@ export function Topbar() {
   })();
 
   return (
-    <header className="flex h-14 items-center justify-between border-b bg-white px-6">
-      <div className="flex items-center gap-3">
-        <span className="hidden md:inline text-sm text-slate-500">Vibe Accounting Malaysia</span>
+    <header className="flex h-14 items-center justify-between gap-3 border-b bg-white px-4 sm:px-6">
+      <div className="flex min-w-0 shrink-0 items-center gap-3">
+        <span className="hidden lg:inline text-sm text-slate-500">Vibe Accounting Malaysia</span>
         {healthQ.data && (
           <span
             className={
@@ -167,7 +167,7 @@ export function Topbar() {
         )}
       </div>
 
-      <div className="relative flex-1 max-w-md" ref={searchRef}>
+      <div className="relative min-w-0 flex-1 max-w-md" ref={searchRef}>
         <button
           className="flex w-full items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-500 hover:bg-slate-100"
           onClick={() => setSearchOpen((v) => !v)}
@@ -261,8 +261,8 @@ export function Topbar() {
           className="flex items-center gap-2 rounded-md border border-transparent px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-100"
         >
           <User className="h-4 w-4" />
-          <span>{user?.email ?? 'Guest'}</span>
-          <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-slate-500">{user?.role ?? '-'}</span>
+          <span className="hidden max-w-[12rem] truncate lg:inline">{user?.email ?? 'Guest'}</span>
+          <span className="hidden rounded bg-slate-100 px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-slate-500 lg:inline">{user?.role ?? '-'}</span>
           <ChevronDown className="h-3 w-3" />
         </button>
         {open && (

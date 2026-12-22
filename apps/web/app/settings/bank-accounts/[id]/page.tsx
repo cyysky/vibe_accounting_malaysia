@@ -54,7 +54,7 @@ export default function BankAccountDetailPage() {
         }
       />
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      <div className="stat-grid">
         <Stat icon={<Wallet className="h-4 w-4 text-sky-600" />} label="Currency" value={a.currency} />
         <Stat icon={<Banknote className="h-4 w-4 text-emerald-600" />} label="Opening balance" value={fmt(Number(a.openingBalance))} />
         <Stat icon={<Hash className="h-4 w-4 text-violet-600" />} label="GL account code" value={a.glAccountCode ?? "—"} mono />

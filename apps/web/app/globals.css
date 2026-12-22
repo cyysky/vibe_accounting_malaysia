@@ -9,3 +9,24 @@
 body {
   @apply bg-slate-50 text-slate-900 antialiased;
 }
+
+@layer components {
+  /*
+   * Fluid card grids. Fixed column counts (md:grid-cols-4/5/6) collapse to
+   * ~100px tracks once the 256px sidebar is subtracted at 1024px, which
+   * clips KPI amounts and labels. auto-fill + a minimum track keeps every
+   * card readable at any width and simply reflows to fewer columns.
+   */
+  .stat-grid {
+    @apply grid gap-4;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  }
+  .kpi-grid {
+    @apply grid gap-4;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.5rem), 1fr));
+  }
+  .action-grid {
+    @apply grid gap-3;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  }
+}

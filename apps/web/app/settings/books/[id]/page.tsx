@@ -54,7 +54,7 @@ export default function AccountBookDetailPage() {
         }
       />
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
+      <div className="stat-grid">
         <Stat icon={<Building2 className="h-4 w-4 text-sky-600" />} label="Code" value={b.code} mono />
         <Stat icon={<Receipt className="h-4 w-4 text-emerald-600" />} label="Base currency" value={b.baseCurrency} />
         <Stat icon={<Calendar className="h-4 w-4 text-violet-600" />} label="FY start month" value={monthNames[b.fiscalYearStartMonth] ?? String(b.fiscalYearStartMonth)} />

@@ -72,7 +72,7 @@ export default function JournalDetailPage() {
         }
       />
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      <div className="stat-grid">
         <Stat label="Date" value={journal.date} />
         <Stat label="Reference" value={journal.reference ?? "—"} mono />
         <Stat label="Total debit" value={fmt(Number(journal.totalDebit ?? 0))} />

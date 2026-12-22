@@ -63,7 +63,7 @@ function ReportsPageInner() {
 
       <section>
         <h2 className="mb-2 text-sm font-semibold text-slate-700">Profit &amp; Loss</h2>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="stat-grid">
           <div className="rounded-lg border bg-white p-5 shadow-sm">
             <div className="flex items-center gap-2 text-xs uppercase text-slate-500"><TrendingUp className="h-4 w-4 text-emerald-600" /> Revenue</div>
             <div className="mt-2 text-2xl font-semibold tabular-nums">{fmt(pnl.data?.revenue)}</div>
@@ -83,7 +83,7 @@ function ReportsPageInner() {
 
       <section>
         <h2 className="mb-2 text-sm font-semibold text-slate-700">Balance Sheet</h2>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
+        <div className="stat-grid">
           <div className="rounded-lg border bg-white p-5 shadow-sm">
             <div className="flex items-center gap-2 text-xs uppercase text-slate-500"><Scale className="h-4 w-4 text-sky-600" /> Assets</div>
             <div className="mt-2 text-xl font-semibold tabular-nums">{fmt(bs.data?.assets)}</div>

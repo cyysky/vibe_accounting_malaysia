@@ -66,7 +66,7 @@ export default function TaxCodeDetailPage() {
         }
       />
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      <div className="stat-grid">
         <Stat icon={<Hash className="h-4 w-4 text-sky-600" />} label="Code" value={t.code} mono />
         <Stat icon={<Percent className="h-4 w-4 text-emerald-600" />} label="Rate" value={pct + "%"} />
         <Stat icon={<FileText className="h-4 w-4 text-violet-600" />} label="Type" value={TAX_TYPE_LABEL[(t as unknown as { taxTypeCode?: string }).taxTypeCode ?? "01"] ?? "Sales Tax"} />

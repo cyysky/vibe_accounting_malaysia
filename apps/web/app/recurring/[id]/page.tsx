@@ -82,7 +82,7 @@ export default function RecurringDetailPage() {
           <Link href={"/receivables/" + lastRun.invoiceId} className="font-medium text-emerald-700 hover:underline">Open →</Link>
         </div>
       )}
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      <div className="stat-grid">
         <Stat label="Frequency" value={t.frequency} />
         <Stat label="Start date" value={fmtDate(t.startDate)} />
         <Stat label="Next run" value={fmtDate(t.nextRunDate)} bold />

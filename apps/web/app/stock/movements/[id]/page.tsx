@@ -53,7 +53,7 @@ export default function StockMovementDetailPage() {
         }
       />
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      <div className="stat-grid">
         <Stat icon={isIn ? <ArrowDownCircle className="h-4 w-4 text-emerald-600" /> : <ArrowUpCircle className="h-4 w-4 text-rose-600" />} label="Type" valueNode={<StatusBadge status={m.type === "RECEIVE" ? "ISSUED" : m.type === "ISSUE" ? "VOID" : "PENDING"} />} />
         <Stat icon={<Package className="h-4 w-4 text-sky-600" />} label="Quantity" value={qty(Number(m.quantity))} />
         <Stat icon={<FileText className="h-4 w-4 text-violet-600" />} label="Unit cost" value={fmt(Number(m.unitCost))} />

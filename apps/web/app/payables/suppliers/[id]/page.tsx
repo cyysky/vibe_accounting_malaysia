@@ -64,7 +64,7 @@ export default function SupplierDetailPage() {
         }
       />
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      <div className="stat-grid">
         <Stat label="Outstanding" value={fmt(Number(s.outstanding ?? 0))} bold={Number(s.outstanding ?? 0) > 0} />
         <Stat label="Currency" value={s.currency ?? "MYR"} />
         <Stat label="Country" value={s.country ?? "MY"} />

@@ -22,7 +22,7 @@ export interface PageHeaderProps {
 export function PageHeader({ title, description, descriptionHref, breadcrumbs, actions, className }: PageHeaderProps) {
   return (
     <div className={clsx("mb-6 flex flex-wrap items-end justify-between gap-3 border-b pb-4", className)}>
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 basis-64">
         {breadcrumbs && breadcrumbs.length > 0 && (
           <nav className="mb-1 flex items-center gap-1 text-xs text-slate-500">
             <Link href="/dashboard" className="flex items-center gap-1 hover:text-slate-700">

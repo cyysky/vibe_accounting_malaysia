@@ -87,7 +87,7 @@ export default function FiscalYearDetailPage() {
         }
       />
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      <div className="stat-grid">
         <Stat icon={<Calendar className="h-4 w-4 text-sky-600" />} label="Start" value={f.startDate} mono />
         <Stat icon={<Calendar className="h-4 w-4 text-rose-600" />} label="End" value={f.endDate} mono />
         <Stat icon={<CheckCircle2 className="h-4 w-4 text-emerald-600" />} label="Days" value={String(days)} />

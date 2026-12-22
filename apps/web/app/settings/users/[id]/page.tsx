@@ -59,7 +59,7 @@ export default function UserDetailPage() {
     <div className="space-y-4 p-8">
       <Skeleton className="h-8 w-1/3" />
       <Skeleton className="h-3 w-1/2" />
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">{Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-20 animate-pulse rounded-lg border bg-white" />)}</div>
+      <div className="stat-grid">{Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-20 animate-pulse rounded-lg border bg-white" />)}</div>
     </div>
   );
   if (user.error) return <p className="p-8 text-rose-600">Failed to load: {(user.error as Error).message}</p>;
@@ -101,7 +101,7 @@ export default function UserDetailPage() {
         }
       />
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      <div className="stat-grid">
         <Stat label="User ID" value={u.id} mono />
         <Stat label="Role" value={u.role} />
         <Stat label="Account book" value={u.accountBookId ?? "—"} mono />

@@ -131,7 +131,7 @@ export default function InvoiceDetailPage() {
         }
       />
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
+      <div className="stat-grid">
         <Stat label="Date" value={inv.date} />
         <Stat label="Due" value={inv.dueDate} />
         <Stat label="Subtotal" value={fmt(Number(inv.subtotal ?? 0))} />

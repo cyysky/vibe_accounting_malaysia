@@ -99,7 +99,7 @@ export default function ItemDetailPage() {
     <div className="space-y-4 p-8">
       <Skeleton className="h-8 w-1/3" />
       <Skeleton className="h-3 w-1/2" />
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-5">{Array.from({ length: 5 }).map((_, i) => <div key={i} className="h-20 animate-pulse rounded-lg border bg-white" />)}</div>
+      <div className="stat-grid">{Array.from({ length: 5 }).map((_, i) => <div key={i} className="h-20 animate-pulse rounded-lg border bg-white" />)}</div>
       <SkeletonTable rows={4} columns={6} />
     </div>
   );
@@ -136,7 +136,7 @@ export default function ItemDetailPage() {
         </div>
       )}
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
+      <div className="stat-grid">
         <Stat label="On hand" value={qty(Number(i.onHand))} bold={lowStock} />
         <Stat label="Reorder level" value={qty(Number(i.reorderLevel))} />
         <Stat label="Cost / unit" value={fmt(Number(i.cost))} />

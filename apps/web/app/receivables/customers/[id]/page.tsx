@@ -65,7 +65,7 @@ export default function CustomerDetailPage() {
         }
       />
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      <div className="stat-grid">
         <Stat label="Outstanding" value={fmt(Number(c.outstanding ?? 0))} bold={Number(c.outstanding ?? 0) > 0} />
         <Stat label="Credit limit" value={fmt(Number(c.creditLimit ?? 0))} />
         <Stat label="Currency" value={c.currency ?? "MYR"} />

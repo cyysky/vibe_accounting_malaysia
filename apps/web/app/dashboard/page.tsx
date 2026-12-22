@@ -80,7 +80,7 @@ export default function DashboardPage() {
         actions={<Link href="/reports" className="text-sm text-brand-700 hover:underline">View full reports →</Link>}
       />
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+      <div className="kpi-grid">
         <Link href="/reports"><Card title="Cash" value={fmt(d.cashPosition)} accent={d.cashPosition >= 0 ? "good" : "bad"} hint="MYR" /></Link>
         <Link href="/receivables"><Card title="AR Outstanding" value={fmt(d.arOutstanding)} accent={d.arOutstanding > 50000 ? "warn" : "good"} /></Link>
         <Link href="/payables"><Card title="AP Outstanding" value={fmt(d.apOutstanding)} /></Link>
@@ -91,7 +91,7 @@ export default function DashboardPage() {
 
       <section>
         <h2 className="mb-2 text-sm font-semibold text-slate-700">Quick actions</h2>
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-6">
+        <div className="action-grid">
           <QuickAction href="/receivables" icon={ArrowDownLeft} label="New invoice" hint="AR customer billing" />
           <QuickAction href="/payables" icon={ArrowUpRight} label="Record bill" hint="AP supplier bill" />
           <QuickAction href="/sales" icon={ShoppingCart} label="Sales order" hint="Pre-sales workflow" />
@@ -236,7 +236,7 @@ export default function DashboardPage() {
 
         <section>
           <h2 className="mb-2 text-sm font-semibold text-slate-700">Cash flow (period to date)</h2>
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          <div className="kpi-grid">
             <Card title="Operating" value={fmt(cash?.operating ?? 0)} accent={(cash?.operating ?? 0) >= 0 ? 'good' : 'bad'} hint="Revenue - Expenses" />
             <Card title="Investing" value={fmt(cash?.investing ?? 0)} accent={(cash?.investing ?? 0) >= 0 ? 'good' : 'bad'} hint="Asset movements" />
             <Card title="Financing" value={fmt(cash?.financing ?? 0)} accent={(cash?.financing ?? 0) >= 0 ? 'good' : 'bad'} hint="Liability / equity" />

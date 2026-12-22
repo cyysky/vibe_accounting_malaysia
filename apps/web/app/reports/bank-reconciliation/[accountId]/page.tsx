@@ -58,7 +58,7 @@ export default function BankAccountReconciliationPage() {
       {rec.isLoading ? (
         <div className="space-y-4 p-8">
           <Skeleton className="h-8 w-1/3" />
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-4">{Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-24 animate-pulse rounded-lg border bg-white" />)}</div>
+          <div className="stat-grid">{Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-24 animate-pulse rounded-lg border bg-white" />)}</div>
           <SkeletonTable rows={4} columns={5} />
         </div>
       ) : rec.error ? (
@@ -67,7 +67,7 @@ export default function BankAccountReconciliationPage() {
         <p className="text-sm text-slate-500">No data.</p>
       ) : (
         <>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
+          <div className="stat-grid">
             <div className="rounded-lg border bg-white p-4 shadow-sm">
               <div className="flex items-center gap-2 text-xs uppercase text-slate-500">
                 <Landmark className="h-4 w-4 text-sky-600" /> Opening balance

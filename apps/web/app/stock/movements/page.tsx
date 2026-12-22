@@ -104,7 +104,7 @@ export default function StockMovementsPage() {
         actions={<Button onClick={() => setCreating(true)}><Plus className="h-4 w-4" /> New movement</Button>}
       />
 
-      <div className="mb-4 grid grid-cols-2 gap-4 md:grid-cols-4">
+      <div className="mb-4 stat-grid">
         <div className="rounded-lg border bg-white p-4">
           <div className="text-xs uppercase text-slate-500 flex items-center gap-1"><ArrowDown className="h-3 w-3 text-emerald-600" /> Inflow</div>
           <div className="mt-1 text-xl font-semibold tabular-nums">{totalIn.toLocaleString("en-MY", { maximumFractionDigits: 2 })}</div>

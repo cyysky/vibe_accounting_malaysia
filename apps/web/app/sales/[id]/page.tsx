@@ -70,7 +70,7 @@ export default function SalesOrderDetailPage() {
         }
       />
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      <div className="stat-grid">
         <Stat label="Date" value={so.date} />
         <Stat label="Subtotal" value={fmt(Number(so.subtotal ?? 0))} />
         <Stat label="Tax" value={fmt(Number(so.taxTotal ?? 0))} />

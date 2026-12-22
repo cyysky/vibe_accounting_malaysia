@@ -56,7 +56,7 @@ export default function SupplierPaymentDetailPage() {
         }
       />
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      <div className="stat-grid">
         <Stat label="Date" value={fmtDate(p.date)} />
         <Stat label="Method" value={p.method} />
         <Stat label="Reference" value={p.reference || "—"} />

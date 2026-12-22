@@ -45,3 +45,14 @@ apps/api/.run-matrix.cmd
 /.login.json
 /.token.txt
 /.invs.json
+
+# Lean
+lean/.lake/
+
+
+# local run artifacts
+**/*.log
+**/*.err
+apps/api/.env
+apps/web/.env
+

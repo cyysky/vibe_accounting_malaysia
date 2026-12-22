@@ -1,0 +1,7 @@
+name = "vibe-accounting-lean"
+version = "0.1.0"
+description = "Machine-checked proofs of the double-entry and tax invariants used by Vibe Accounting Malaysia"
+defaultTargets = ["VibeAccounting"]
+
+[[lean_lib]]
+name = "VibeAccounting"

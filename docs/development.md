@@ -5,7 +5,7 @@ guarantees enforced across the workspace.
 
 ## Prerequisites
 
-- Node.js 20+
+- Node.js 20+ (tested on Node 26)
 - Docker Desktop / Docker Engine 24+
 - PowerShell 7 (Windows) or bash (Linux/macOS)
 

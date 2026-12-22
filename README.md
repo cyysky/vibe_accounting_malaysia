@@ -132,13 +132,41 @@ export.
 
 ## Quick start
 
+### Local stack (Windows, no Docker)
+
 ```powershell
-cd C:\workspace\account
+cd C:\Users\RDP11\.openclaw\workspace
+.\start-all.ps1
+```
+
+- Vibe Accounting web: <http://localhost/vibe/> (direct: `http://localhost:3003/vibe/`)
+- Vibe Accounting API: `http://localhost:3004/api` (Swagger: `/api/docs`)
+- PostgreSQL 18 on `127.0.0.1:5433`, database `vibe`, user `vibe` / `vibe`
+- The selector on port 80 routes `vibe.local.gigaleon.com.my` (and `/vibe/*`) to Vibe Accounting; everything else (e.g. `rdp11.local.gigaleon.com.my`) goes to the Gigaleon Internal Business app.
+
+Sign in with `admin@example.com` / `ChangeMe!123`.
+
+### Docker Compose
+
+```powershell
 docker compose -f infra\docker-compose.yml up -d --build
 ```
 
-Then open <http://localhost:8080> and sign in with
-`admin@example.com` / `ChangeMe!123`.
+Then open <http://localhost:8080> and sign in as above.
+
+## Malaysian compliance rules
+
+Pure, unit-tested domain rules for SST (sales/service tax, codes, per-line
+half-up rounding, SST-02 return), e-Invoice / TIN validation, weighted-average
+inventory valuation, payroll (EPF, SOCSO, EIS, PCB) and double-entry
+invariants are documented in [docs/compliance.md](docs/compliance.md) and
+exposed under `/api/compliance/*`.
+
+The core invariants are also machine-checked in Lean 4 — see
+[lean/README.md](lean/README.md).
+
+> Node baseline: **>= 20** (CI runs Node 26). The API is NestJS 11 (the last
+> CommonJS line; NestJS 12 is ESM-only), Prisma 5.22, Next.js 16 / React 19.
 
 
 ## MyInvois (LHDNM e-Invoice) compliance highlights

@@ -19,6 +19,7 @@ import { DebitNotesModule } from "./modules/debit-notes/debit-notes.module";
 import { BankAccountsModule } from "./modules/bank-accounts/bank-accounts.module";
 import { RecurringModule } from "./modules/recurring/recurring.module";
 import { AuditLogModule } from "./modules/audit-log/audit-log.module";
+import { ComplianceModule } from "./modules/compliance/compliance.module";
 
 @Module({
   imports: [
@@ -42,6 +43,7 @@ import { AuditLogModule } from "./modules/audit-log/audit-log.module";
     DebitNotesModule,
     BankAccountsModule,
     RecurringModule,
+    ComplianceModule,
   ],
 })
 export class AppModule {}

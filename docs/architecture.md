@@ -6,8 +6,8 @@
 | ------------ | ------------------------------------------------ |
 | Database     | PostgreSQL 16 (alpine) — bind-mounted            |
 | ORM          | Prisma 5.22                                      |
-| API          | NestJS 10 (TypeScript)                           |
-| Web          | Next.js 14 (App Router, TypeScript)              |
+| API          | NestJS 11 (TypeScript)                           |
+| Web          | Next.js 16 (App Router, TypeScript, React 19)    |
 | Reverse proxy| nginx 1.27                                       |
 | Auth         | JWT (access + refresh), bcryptjs                 |
 | e-Invoice    | node-forge (X.509 PKCS#7), UBL 2.1 JSON v1.1     |

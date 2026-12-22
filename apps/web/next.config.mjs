@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const apiOrigin = process.env.API_ORIGIN ?? 'http://127.0.0.1:3004';
-const basePath = process.env.NEXT_BASE_PATH ?? '/vibe';
+const basePath = process.env.NEXT_BASE_PATH ?? '';
 
 const nextConfig = {
   reactStrictMode: true,
